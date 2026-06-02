@@ -1,0 +1,11 @@
+# Text2SQL 后端依赖
+# 安装方式: pip install -r requirements.txt
+
+fastapi>=0.115.0         # Web 框架
+uvicorn[standard]>=0.30.0  # ASGI 服务器
+aiosqlite>=0.20.0        # 异步 SQLite 驱动
+python-dotenv>=1.0.0     # .env 文件加载
+
+# LLM SDK（按需安装，至少选一个）
+anthropic>=0.49.0        # Claude API（可选）
+openai>=1.55.0           # OpenAI API（可选）

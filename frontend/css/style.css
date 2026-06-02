@@ -1,0 +1,470 @@
+/*
+ * Text2SQL 翻译器 — 样式表
+ * 纯 CSS，无外部依赖，简洁清晰的中文界面风格
+ */
+
+/* ===== 全局重置 ===== */
+*, *::before, *::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary: #4f6ef7;
+    --primary-hover: #3b57d9;
+    --bg: #f5f6fa;
+    --surface: #ffffff;
+    --border: #e2e4ea;
+    --text: #1a1a2e;
+    --text-secondary: #6b7280;
+    --success: #10b981;
+    --danger: #ef4444;
+    --radius: 8px;
+    --shadow: 0 1px 3px rgba(0,0,0,0.08);
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    min-height: 100vh;
+}
+
+/* ===== 布局 ===== */
+#app {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+}
+
+/* ===== 顶部标题栏 ===== */
+#header {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 16px 24px;
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    flex-shrink: 0;
+}
+
+#header h1 {
+    font-size: 20px;
+    font-weight: 700;
+}
+
+#header .subtitle {
+    color: var(--text-secondary);
+    font-size: 14px;
+}
+
+/* ===== 主布局 ===== */
+#main-layout {
+    display: flex;
+    flex: 1;
+    overflow: hidden;
+}
+
+/* ===== 左侧边栏 ===== */
+#sidebar {
+    width: 300px;
+    background: var(--surface);
+    border-right: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+}
+
+.sidebar-header {
+    padding: 16px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.sidebar-header h2 {
+    font-size: 15px;
+    font-weight: 600;
+}
+
+#schema-list {
+    flex: 1;
+    overflow-y: auto;
+    padding: 12px;
+}
+
+.schema-item {
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 10px 12px;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    transition: box-shadow 0.15s;
+}
+
+.schema-item:hover {
+    box-shadow: var(--shadow);
+}
+
+.schema-item input[type="checkbox"] {
+    margin-top: 3px;
+    flex-shrink: 0;
+    width: 16px;
+    height: 16px;
+    accent-color: var(--primary);
+    cursor: pointer;
+}
+
+.schema-item .schema-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.schema-item .schema-name {
+    font-weight: 600;
+    font-size: 14px;
+    word-break: break-all;
+}
+
+.schema-item .schema-note {
+    font-size: 12px;
+    color: var(--text-secondary);
+    margin-top: 2px;
+    word-break: break-all;
+}
+
+.schema-item .schema-actions {
+    display: flex;
+    gap: 4px;
+    flex-shrink: 0;
+}
+
+/* ===== 主要内容区 ===== */
+#content {
+    flex: 1;
+    padding: 24px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+/* LLM 提供商选择 */
+.provider-bar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    color: var(--text-secondary);
+}
+
+.provider-bar select {
+    padding: 6px 12px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    font-size: 14px;
+    background: var(--surface);
+    cursor: pointer;
+}
+
+/* 查询输入区 */
+.query-area {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+#query-input {
+    width: 100%;
+    padding: 12px 16px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    font-size: 15px;
+    resize: vertical;
+    line-height: 1.6;
+    font-family: inherit;
+    transition: border-color 0.15s;
+}
+
+#query-input:focus {
+    outline: none;
+    border-color: var(--primary);
+}
+
+/* SQL 结果区 */
+.result-area {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+}
+
+.result-header {
+    padding: 10px 16px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.result-label {
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.sql-output {
+    padding: 16px;
+    font-family: "Cascadia Code", "Fira Code", "Consolas", monospace;
+    font-size: 14px;
+    line-height: 1.7;
+    white-space: pre-wrap;
+    word-break: break-all;
+    min-height: 80px;
+    color: var(--text);
+}
+
+.sql-output:empty::before {
+    content: attr(placeholder);
+    color: var(--text-secondary);
+}
+
+/* ===== 按钮 ===== */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px 16px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    font-size: 14px;
+    cursor: pointer;
+    background: var(--surface);
+    color: var(--text);
+    transition: all 0.15s;
+    white-space: nowrap;
+}
+
+.btn:hover {
+    background: #f0f1f5;
+}
+
+.btn-primary {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+}
+
+.btn-primary:hover {
+    background: var(--primary-hover);
+}
+
+.btn-primary:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.btn-sm {
+    padding: 4px 10px;
+    font-size: 13px;
+}
+
+.btn-close {
+    background: none;
+    border: none;
+    font-size: 24px;
+    cursor: pointer;
+    color: var(--text-secondary);
+    line-height: 1;
+}
+
+.btn-close:hover {
+    color: var(--text);
+}
+
+/* ===== 状态提示 ===== */
+.empty-hint {
+    color: var(--text-secondary);
+    font-size: 13px;
+    text-align: center;
+    padding: 20px 0;
+}
+
+.loading {
+    padding: 12px 16px;
+    color: var(--text-secondary);
+    font-size: 14px;
+    background: #f0f4ff;
+    border-top: 1px solid var(--border);
+}
+
+.error {
+    padding: 12px 16px;
+    color: var(--danger);
+    font-size: 14px;
+    background: #fef2f2;
+    border-top: 1px solid #fecaca;
+}
+
+/* ===== 弹窗 ===== */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0,0,0,0.4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+}
+
+.modal {
+    background: var(--surface);
+    border-radius: 12px;
+    width: 600px;
+    max-width: 90vw;
+    max-height: 80vh;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+}
+
+.modal-header {
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.modal-header h3 {
+    font-size: 16px;
+}
+
+.modal-body {
+    padding: 20px;
+    flex: 1;
+    overflow-y: auto;
+}
+
+.modal-body label {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 6px;
+    margin-top: 12px;
+}
+
+.modal-body label:first-child {
+    margin-top: 0;
+}
+
+.modal-body textarea {
+    width: 100%;
+    padding: 10px 14px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    font-size: 14px;
+    font-family: "Cascadia Code", "Fira Code", "Consolas", monospace;
+    resize: vertical;
+    line-height: 1.6;
+}
+
+.modal-body textarea:focus {
+    outline: none;
+    border-color: var(--primary);
+}
+
+.modal-body input[type="text"] {
+    width: 100%;
+    padding: 8px 12px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    font-size: 14px;
+}
+
+.modal-footer {
+    padding: 12px 20px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+}
+
+/* ===== 历史记录 ===== */
+.history-area {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+}
+
+.history-area details {
+    padding: 12px 16px;
+}
+
+.history-area summary {
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 14px;
+    user-select: none;
+}
+
+#history-list {
+    margin-top: 8px;
+    max-height: 200px;
+    overflow-y: auto;
+}
+
+.history-item {
+    padding: 8px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 13px;
+}
+
+.history-item:last-child {
+    border-bottom: none;
+}
+
+.history-item-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2px;
+}
+
+.history-item .h-query {
+    font-weight: 600;
+}
+
+.history-item .h-sql {
+    font-family: monospace;
+    color: var(--text-secondary);
+    word-break: break-all;
+}
+
+/* ===== 编辑 DDL 弹窗（复用添加弹窗样式） ===== */
+#edit-modal-overlay .modal {
+    /* 完全复用 modal 样式 */
+}
+
+/* ===== 响应式 ===== */
+@media (max-width: 768px) {
+    #main-layout {
+        flex-direction: column;
+    }
+    #sidebar {
+        width: 100%;
+        max-height: 200px;
+    }
+}
+
+/* ===== 通用隐藏（放在最后以保证优先级） ===== */
+.hidden {
+    display: none !important;
+}

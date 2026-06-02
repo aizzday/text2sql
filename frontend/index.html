@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Text2SQL 翻译器</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div id="app">
+        <!-- ===== 顶部标题栏 ===== -->
+        <header id="header">
+            <h1>Text2SQL 翻译器</h1>
+            <span class="subtitle">自然语言 → MySQL</span>
+        </header>
+
+        <div id="main-layout">
+            <!-- ===== 左侧：Schema 管理面板 ===== -->
+            <aside id="sidebar">
+                <div class="sidebar-header">
+                    <h2>表结构列表</h2>
+                    <button id="btn-add-schema" class="btn btn-primary btn-sm">+ 添加 DDL</button>
+                </div>
+                <div id="schema-list">
+                    <p class="empty-hint">暂无表结构，点击上方按钮添加</p>
+                </div>
+            </aside>
+
+            <!-- ===== 右侧：翻译主区域 ===== -->
+            <main id="content">
+                <!-- LLM 提供商选择 -->
+                <div class="provider-bar">
+                    <label for="provider-select">LLM 提供商：</label>
+                    <select id="provider-select">
+                        <option value="deepseek" selected>DeepSeek</option>
+                        <option value="claude">Claude</option>
+                        <option value="openai">OpenAI</option>
+                    </select>
+                </div>
+
+                <!-- 查询输入区 -->
+                <div class="query-area">
+                    <textarea id="query-input" rows="4" placeholder="请输入你的查询需求，例如：统计过去 30 天每个用户的订单总金额"></textarea>
+                    <button id="btn-translate" class="btn btn-primary">翻译为 SQL</button>
+                </div>
+
+                <!-- SQL 结果展示区 -->
+                <div class="result-area">
+                    <div class="result-header">
+                        <span class="result-label">生成结果</span>
+                        <button id="btn-copy" class="btn btn-sm" disabled>复制 SQL</button>
+                    </div>
+                    <div id="sql-output" class="sql-output" placeholder="生成的 SQL 将显示在这里..."></div>
+                    <div id="loading" class="loading hidden">正在生成 SQL，请稍候...</div>
+                    <div id="error-msg" class="error hidden"></div>
+                </div>
+
+                <!-- 历史记录 -->
+                <div class="history-area">
+                    <details>
+                        <summary>查询历史</summary>
+                        <div id="history-list">
+                            <p class="empty-hint">暂无历史记录</p>
+                        </div>
+                    </details>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- ===== 添加 DDL 弹窗 ===== -->
+    <div id="modal-overlay" class="modal-overlay hidden">
+        <div class="modal">
+            <div class="modal-header">
+                <h3>添加表结构</h3>
+                <button id="btn-modal-close" class="btn-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <label for="modal-ddl">CREATE TABLE 语句：</label>
+                <textarea id="modal-ddl" rows="10" placeholder="粘贴你的 CREATE TABLE 语句..."></textarea>
+                <label for="modal-note">备注（可选）：</label>
+                <input type="text" id="modal-note" placeholder="例如：用户订单相关表">
+            </div>
+            <div class="modal-footer">
+                <button id="btn-modal-cancel" class="btn">取消</button>
+                <button id="btn-modal-save" class="btn btn-primary">保存</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>

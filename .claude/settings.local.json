@@ -1,0 +1,25 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(timeout 8 python app.py)",
+      "Bash(ls /c/Python*)",
+      "Bash(ls /d/Python*)",
+      "Bash(cmd.exe /c \"where python\")",
+      "Read(//d/python/**)",
+      "Bash(pip --version)",
+      "Bash(/d/python/python.exe -c \"from app import app; print\\('服务模块加载成功'\\)\")",
+      "Bash(/d/python/python.exe -c ' *)",
+      "Bash(/d/python/python.exe app.py)",
+      "Bash(curl -s http://127.0.0.1:8000/api/health)",
+      "Bash(curl -s -X POST http://127.0.0.1:8000/api/schemas -H 'Content-Type: application/json' -d '{\"ddl\": \"CREATE TABLE users \\(id INT PRIMARY KEY, name VARCHAR\\(100\\), email VARCHAR\\(200\\), created_at DATETIME\\)\", \"note\": \"用户表\"}')",
+      "Bash(curl -s http://127.0.0.1:8000/api/schemas)",
+      "Bash(curl -s -X POST http://127.0.0.1:8000/api/translate -H 'Content-Type: application/json' -d '{\"query\": \"查询所有用户\", \"schema_ids\": [1]}')",
+      "Bash(taskkill //F //PID 18736 //PID 4256)",
+      "Bash(taskkill //F //PID 12316 //PID 26356)",
+      "Bash(/d/python/python.exe -c \"import urllib.request; resp = urllib.request.urlopen\\('http://127.0.0.1:8000/api/health', timeout=5\\); print\\(resp.read\\(\\).decode\\(\\)\\)\")",
+      "Bash(taskkill //F //PID 18612 //PID 27368)",
+      "Bash(ipconfig)",
+      "Bash(/d/python/python.exe -c \"import urllib.request; resp = urllib.request.urlopen\\('http://127.0.0.1:8000/api/health', timeout=3\\); print\\(resp.status\\)\")"
+    ]
+  }
+}
